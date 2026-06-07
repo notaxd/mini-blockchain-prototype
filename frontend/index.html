@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mini Blockchain Prototype — An interactive blockchain visualizer and simulator for academic demonstration." />
+  <title>Mini Blockchain Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  MATRIX RAIN CANVAS                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  HEADER                                            -->
+<!-- ═══════════════════════════════════════════════════ -->
+<header id="main-header">
+  <div class="header-left">
+    <div class="logo-icon">⛓</div>
+    <div>
+      <h1 id="site-title">MINI BLOCKCHAIN</h1>
+      <p class="subtitle">PROTOTYPE v1.0 — SEMESTER PROJECT</p>
+    </div>
+  </div>
+  <div class="header-stats" id="header-stats">
+    <div class="stat-pill" id="stat-blocks">
+      <span class="stat-label">BLOCKS</span>
+      <span class="stat-value" id="stat-blocks-val">—</span>
+    </div>
+    <div class="stat-pill" id="stat-tx">
+      <span class="stat-label">TOTAL TXs</span>
+      <span class="stat-value" id="stat-tx-val">—</span>
+    </div>
+    <div class="stat-pill" id="stat-pending">
+      <span class="stat-label">PENDING</span>
+      <span class="stat-value" id="stat-pending-val">—</span>
+    </div>
+    <div class="stat-pill" id="stat-diff">
+      <span class="stat-label">DIFFICULTY</span>
+      <span class="stat-value" id="stat-diff-val">—</span>
+    </div>
+    <div class="validity-badge" id="validity-badge">
+      <span id="validity-icon">●</span>
+      <span id="validity-text">CHECKING…</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  MAIN LAYOUT                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<main id="main-content">
+
+  <!-- LEFT SIDEBAR -->
+  <aside id="left-panel">
+
+    <!-- WALLETS PANEL -->
+    <section class="panel" id="wallets-panel">
+      <div class="panel-header">
+        <span class="panel-icon">💳</span>
+        <h2>WALLETS</h2>
+      </div>
+      <div id="wallets-list">
+        <div class="loading-msg">Loading wallets…</div>
+      </div>
+      <div class="panel-footer">
+        <input type="text" id="new-wallet-label" placeholder="Wallet name (e.g. Dave)" maxlength="20" />
+        <button id="btn-create-wallet" class="btn btn-secondary">＋ CREATE</button>
+      </div>
+    </section>
+
+    <!-- SEND TRANSACTION PANEL -->
+    <section class="panel" id="tx-panel">
+      <div class="panel-header">
+        <span class="panel-icon">💸</span>
+        <h2>SEND TRANSACTION</h2>
+      </div>
+      <div class="form-group">
+        <label for="tx-sender">SENDER</label>
+        <select id="tx-sender">
+          <option value="">— Select Sender —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tx-receiver">RECEIVER</label>
+        <select id="tx-receiver">
+          <option value="">— Select Receiver —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tx-amount">AMOUNT (coins)</label>
+        <input type="number" id="tx-amount" placeholder="0.00" min="0.01" step="0.01" />
+      </div>
+      <button id="btn-send-tx" class="btn btn-primary full-width">⚡ BROADCAST TRANSACTION</button>
+      <div id="tx-feedback" class="feedback-msg hidden"></div>
+    </section>
+
+    <!-- PENDING TRANSACTIONS -->
+    <section class="panel" id="mempool-panel">
+      <div class="panel-header">
+        <span class="panel-icon">⏳</span>
+        <h2>MEMPOOL <span id="mempool-count-badge" class="count-badge">0</span></h2>
+      </div>
+      <div id="mempool-list">
+        <div class="empty-msg">No pending transactions.</div>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- CENTER: CHAIN VISUALIZER + MINING -->
+  <section id="center-panel">
+
+    <!-- MINING CONSOLE -->
+    <div class="panel" id="mining-panel">
+      <div class="panel-header">
+        <span class="panel-icon">⛏</span>
+        <h2>MINING CONSOLE</h2>
+      </div>
+      <div class="mining-controls">
+        <div class="form-group inline">
+          <label for="miner-select">MINER WALLET</label>
+          <select id="miner-select">
+            <option value="SYSTEM">— No Reward —</option>
+          </select>
+        </div>
+        <button id="btn-mine" class="btn btn-mine">
+          <span id="mine-btn-text">⛏ MINE BLOCK</span>
+        </button>
+      </div>
+      <div id="mining-progress" class="hidden">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <div class="mining-log" id="mining-log">Initializing miner…</div>
+      </div>
+      <div id="mine-result" class="mine-result hidden"></div>
+    </div>
+
+    <!-- DEMO CONTROLS -->
+    <div class="panel" id="demo-panel">
+      <div class="panel-header">
+        <span class="panel-icon">🧪</span>
+        <h2>DEMO CONTROLS</h2>
+      </div>
+      <div class="demo-controls">
+        <button id="btn-validate" class="btn btn-outline">✅ VALIDATE CHAIN</button>
+        <button id="btn-tamper" class="btn btn-danger-outline">⚠️ TAMPER BLOCK 1</button>
+        <button id="btn-reset" class="btn btn-danger">🔄 RESET CHAIN</button>
+      </div>
+      <div id="validate-result" class="validate-result hidden"></div>
+    </div>
+
+    <!-- CHAIN VISUALIZER -->
+    <div id="chain-visualizer-wrapper">
+      <div class="panel-header standalone">
+        <span class="panel-icon">🔗</span>
+        <h2>BLOCKCHAIN VISUALIZER</h2>
+        <span class="chain-scroll-hint">← scroll horizontally →</span>
+      </div>
+      <div id="chain-visualizer">
+        <div class="loading-msg">Loading blockchain…</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  BLOCK DETAIL MODAL                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="modal-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-title">BLOCK DETAILS</h2>
+      <button id="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  TOAST NOTIFICATIONS                               -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  FOOTER                                            -->
+<!-- ═══════════════════════════════════════════════════ -->
+<footer id="main-footer">
+  <span>MINI BLOCKCHAIN PROTOTYPE — Semester Project</span>
+  <span id="footer-time"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

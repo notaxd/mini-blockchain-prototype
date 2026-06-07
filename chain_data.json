@@ -1,0 +1,14 @@
+{
+  "difficulty": 5,
+  "length": 1,
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": "2024-01-01T00:00:00.000000",
+      "transactions": [],
+      "nonce": 0,
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9e7aaeece445f1a476c40ef855af330838d9257f0ddafc2d9ca59fc840da187a"
+    }
+  ]
+}

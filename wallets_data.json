@@ -1,0 +1,17 @@
+{
+  "aea7b6ca310d7887c48e534f4ea1268dc8457d50": {
+    "address": "aea7b6ca310d7887c48e534f4ea1268dc8457d50",
+    "label": "Alice",
+    "private_key": "ede6a09188935c22e55100d075546f635ebc0b2b060ad5f35a62d1957b5727a3"
+  },
+  "b85c3ef5b71c67fa0f10a38942df10328839ee54": {
+    "address": "b85c3ef5b71c67fa0f10a38942df10328839ee54",
+    "label": "Bob",
+    "private_key": "a9003ca0085a9f6e54d4b3bd7d23e470a52b9a711f713a6f2aa15cd9db3c0dfb"
+  },
+  "a0ea9efa769a769c17708deb7d2274d51d43cdbd": {
+    "address": "a0ea9efa769a769c17708deb7d2274d51d43cdbd",
+    "label": "Charlie",
+    "private_key": "9d194c7773fbde36e4053e0e1af4e2797a111bd225384e7d656a04120de5d96a"
+  }
+}
